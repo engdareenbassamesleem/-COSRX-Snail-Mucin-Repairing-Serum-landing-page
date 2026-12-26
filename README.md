@@ -1,31 +1,28 @@
-# Skincare Product Landing Page
+# COSRX product landing page
 
-A React and TypeScript portfolio concept for a COSRX product landing page. This is an independent design/development exercise, not an official brand website.
+An independent frontend study of a single-product shopping page. The design uses React 19 and TypeScript to guide visitors from the product overview to usage instructions and an offer link.
 
-## Page structure
+## Explore the page
 
-The App composes a header, hero, benefits, before/after section, how-to-use content, testimonials, limited-offer section and footer. Reusable Button and Section components support the layout.
+| Design choice | Implementation |
+| --- | --- |
+| Separate the page layout from individual sections | [App.tsx](App.tsx) composes the header, hero, benefits, comparisons, testimonials, instructions, offer and footer. |
+| Keep calls to action consistent | The [Button](components/Button.tsx) component accepts a variant and an optional link. The [offer section](components/LimitedOffer.tsx) supplies its destination. |
+| Keep product copy editable | [Constants](constants.ts) and [types](types.ts) hold shared content and definitions. |
 
 ## Run locally
 
-```bash
+```sh
 npm install
 npm run dev
 ```
 
-Create a production build with npm run build and inspect it with npm run preview. No AI API key is required by the current UI.
+Run `npm run build` followed by `npm run preview` to inspect the compiled page. The [HTML entry point](index.html) loads Tailwind and web fonts over the network. The interface requires no AI key.
 
-**Stack:** React 19, TypeScript, Vite and Lucide icons.
+## Review checklist
 
-## Scope
+- Check the [hero](components/Hero.tsx) and [usage instructions](components/HowToUse.tsx) at phone and desktop widths.
+- Tab through interactive controls. Inspect the offer destination before following any external link.
+- Review all copy, testimonials, image rights and product claims before any commercial use.
 
-This repository demonstrates frontend composition and product presentation. It does not include a checkout backend, inventory service or order processing. Product claims, testimonials and visual material are presentation content and should be independently verified before commercial use.
-
-## Project map
-
-- App.tsx: page composition.
-- components/: individual landing-page sections.
-- constants.ts and types.ts: shared content and types.
-- index.html and index.tsx: browser entry points.
-
-The project originated from an AI Studio scaffold; this README describes the actual frontend rather than generic deployment instructions.
+This is a portfolio exercise built from an AI Studio scaffold. It has no official brand affiliation, inventory system, order processing or checkout backend.
